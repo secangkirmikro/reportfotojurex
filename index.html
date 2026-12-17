@@ -1969,7 +1969,7 @@ button:focus-visible,a:focus-visible,[role="button"]:focus-visible{
       <article class="gp-panel glass"><div class="gp-panel-head"><div><h3>Top area berdasarkan akumulasi</h3><p>Akumulasi seluruh peserta pada area.</p></div></div><div id="gpAreaBars"></div></article>
     </div>
     <article class="gp-panel glass gp-ranking-panel"><div class="gp-panel-head"><div><h3 id="gpRankingTitle">Top 100 nasional</h3><p>Urutan mengikuti kolom Rank Nasional pada workbook masing-masing kategori.</p></div><span class="gp-badge">RANKING SUMBER</span></div><div class="gp-table-wrap" id="gpRankingTable"></div><div class="gp-ranking-pagination" id="gpRankingPagination" aria-label="Halaman ranking"></div></article>
-    <article class="gp-panel glass gp-lookup"><div class="gp-panel-head"><div><h3>Telusuri nomor</h3><p>Cari nomor pada Top 100 atau nomor yang berhasil dikenali dari nama berkas maupun tulisan pada foto/PDF.</p></div></div><form id="gpSearchForm"><input id="gpSearchNumber" inputmode="numeric" autocomplete="off" placeholder="Masukkan nomor nasabah"><button class="btn primary" type="submit">Cari nomor →</button></form><div id="gpSearchResult" aria-live="polite"></div></article>
+    <article class="gp-panel glass gp-lookup"><div class="gp-panel-head"><div><h3>Telusuri nomor</h3><p>Cari nomor pada Top 100 atau nomor yang berhasil dikenali dari nama berkas maupun tulisan pada foto/PDF.</p></div></div><form id="gpSearchForm"><input id="gpSearchNumber" inputmode="numeric" autocomplete="off" placeholder="Masukkan nomor"><button class="btn primary" type="submit">Cari nomor →</button></form><div id="gpSearchResult" aria-live="polite"></div></article>
 
     <div class="gp-explorer-wrap">
       <div class="gp-explorer-head">
@@ -3320,6 +3320,22 @@ renderFolderDetail=function(){
   info.appendChild(box);
  });
 };
+</script>
+<script id="jurex-neutral-number-label-guard">
+(function(){
+  function fixNumberLabel(){
+    var field=document.getElementById('gpSearchNumber');
+    if(field){field.setAttribute('placeholder','Masukkan nomor');field.setAttribute('aria-label','Masukkan nomor');}
+    document.querySelectorAll('[placeholder],[aria-label],label,button').forEach(function(el){
+      ['placeholder','aria-label','title'].forEach(function(attr){
+        var val=el.getAttribute(attr);
+        if(val && /nomor\s+nasabah/i.test(val)) el.setAttribute(attr,val.replace(/nomor\s+nasabah/ig,'nomor'));
+      });
+      if(el.children.length===0 && el.textContent && /nomor\s+nasabah/i.test(el.textContent)) el.textContent=el.textContent.replace(/nomor\s+nasabah/ig,'nomor');
+    });
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',fixNumberLabel); else fixNumberLabel();
+})();
 </script>
 </body></html>
 <style id="jurex-top100-calendar-performance-fix">
